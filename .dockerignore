@@ -1,0 +1,9 @@
+# .dockerignore
+
+venv/
+__pycache__/
+*.pyc
+.env
+uploaded_files/
+chroma_data/
+.git/

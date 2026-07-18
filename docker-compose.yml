@@ -1,0 +1,53 @@
+# docker-compose.yml
+
+version: "3.9"
+
+services:
+
+  # Our FastAPI web server
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./chroma_data:/app/chroma_data
+      - ./uploaded_files:/app/uploaded_files
+
+  # Our Celery background worker
+  worker:
+    build: .
+    command: celery -A app.workers.celery_app worker --loglevel=info
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./chroma_data:/app/chroma_data
+      - ./uploaded_files:/app/uploaded_files
+
+  # PostgreSQL database
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: sachingupta
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: ai_knowledge_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Redis (Celery's broker)
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:

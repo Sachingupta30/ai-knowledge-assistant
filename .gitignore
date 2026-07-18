@@ -1,0 +1,12 @@
+# .gitignore
+
+venv/
+__pycache__/
+*.pyc
+.env
+uploaded_files/
+chroma_data/
+postgres_data/
+.pytest_cache/
+*.egg-info/
+.DS_Store
